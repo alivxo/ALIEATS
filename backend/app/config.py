@@ -7,11 +7,11 @@ class Settings(BaseSettings):
     jwt_algorithm: str = "HS256"
     jwt_expire_minutes: int = 1440
 
-    mssql_server: str = "localhost"
-    mssql_database: str = "alieats"
-    mssql_username: str = "sa"
-    mssql_password: str = "Password1!"
-    mssql_driver: str = "ODBC Driver 18 for SQL Server"
+    mysql_host: str = "localhost"
+    mysql_port: int = 3306
+    mysql_database: str = "alieats"
+    mysql_username: str = "root"
+    mysql_password: str = "password"
 
     google_places_api_key: str = ""
     google_maps_api_key: str = ""
@@ -30,11 +30,9 @@ class Settings(BaseSettings):
 
     @property
     def database_url(self) -> str:
-        driver = self.mssql_driver.replace(" ", "+")
         return (
-            f"mssql+pyodbc://{self.mssql_username}:{self.mssql_password}"
-            f"@{self.mssql_server}/{self.mssql_database}"
-            f"?driver={driver}&TrustServerCertificate=yes"
+            f"mysql+pymysql://{self.mysql_username}:{self.mysql_password}"
+            f"@{self.mysql_host}:{self.mysql_port}/{self.mysql_database}"
         )
 
     @property

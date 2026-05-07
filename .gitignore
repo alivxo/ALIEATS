@@ -1,0 +1,53 @@
+# ── Secrets & environment ──────────────────────────────────────
+.env
+.env.local
+.env.*.local
+keys/
+
+# ── Python ─────────────────────────────────────────────────────
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+venv/
+.venv/
+*.egg-info/
+dist/
+build/
+*.egg
+
+# ── Database files ──────────────────────────────────────────────
+*.sqlite
+*.sqlite3
+*.db
+
+# ── Node / Frontend ─────────────────────────────────────────────
+node_modules/
+dist/
+.next/
+.nuxt/
+.cache/
+
+# ── IDE & OS ────────────────────────────────────────────────────
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Logs & coverage ─────────────────────────────────────────────
+*.log
+logs/
+htmlcov/
+.coverage
+.pytest_cache/
+allure-results/
+allure-report/
+
+# ── Claude Code local settings ──────────────────────────────────
+.claude/
+
+# ── Generated SQL seeds (keep the generator, not the output) ────
+alieats_seed.sql

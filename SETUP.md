@@ -48,18 +48,29 @@ cp .env.example .env
 
 ## 3. Database Setup
 
-### Option A: Azure SQL (Free Tier — Recommended for deployment)
-1. Azure Portal → Create SQL Database → select **Free offer**
-2. Copy server name, database name, username, password to backend `.env`
-3. Networking: enable "Allow Azure services" + add your IP
+### MySQL (Local development or cloud)
+1. Download & install MySQL from: https://dev.mysql.com/downloads/mysql/
+2. After installation, create database:
+   ```sql
+   CREATE DATABASE alieats;
+   ```
+3. Update backend `.env`:
+   ```
+   MYSQL_HOST=localhost
+   MYSQL_USER=root
+   MYSQL_PASSWORD=your-password
+   MYSQL_DATABASE=alieats
+   MYSQL_PORT=3306
+   ```
 
-### Option B: SQL Server Express (Local development)
-1. Download SQL Server Express (free)
-2. Create database: `CREATE DATABASE alieats;`
-3. Update `.env`: `MSSQL_SERVER=localhost`, `MSSQL_DRIVER=ODBC Driver 18 for SQL Server`
-
-### Install ODBC Driver (Windows)
-Download from: https://learn.microsoft.com/en-us/sql/connect/odbc/download-odbc-driver-for-sql-server
+### Install MySQL Python driver
+```bash
+pip install mysql-connector-python
+```
+Or use PyMySQL:
+```bash
+pip install pymysql
+```
 
 ---
 
